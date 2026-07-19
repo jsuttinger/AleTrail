@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { breweries } from "../data/breweries";
 import BreweryCard from "../components/BreweryCard";
-import DataSourceBanner from "../components/DataSourceBanner";
 import { useAppState } from "../hooks/AppState";
 import "./ListPage.css";
 
@@ -32,8 +31,6 @@ export default function ListPage() {
           </p>
         </div>
       </div>
-
-      <DataSourceBanner />
 
       <input
         className="search-input"

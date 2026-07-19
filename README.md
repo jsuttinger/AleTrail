@@ -5,16 +5,17 @@ breweries, see them on a map, stamp a passport as you visit, and plan a drivable
 route between stops. Built as an installable PWA so it can be added to an
 iPhone home screen and used like a native app.
 
-## ⚠️ Sample data — read before using
+## Data source
 
-`src/data/breweries.ts` was **not** scraped from [cbusaletrail.com](https://www.cbusaletrail.com).
-The session that built this app could not reach that host (outbound network
-policy blocked it), so the file ships with a handful of real, well-known
-Columbus breweries from general knowledge as placeholder data. Addresses,
-coordinates, hours, and descriptions are approximate and should be verified
-against the live site before relying on them. See `scripts/scrape-notes.md`
-for how to regenerate this file once a session with access to the site is
-available.
+`src/data/breweries.ts` is sourced from the official Columbus Ale Trail
+directory at [cbusaletrail.com/trail](https://www.cbusaletrail.com/trail)
+(all 36 participating breweries: name, address, website, and description).
+The trail site publishes which days each brewery is open but not specific
+opening/closing times, so the `hours` field is `"Open"`/`"Closed"` per day —
+check each brewery's own website for exact times. Coordinates were geocoded
+from the listed addresses via OpenStreetMap Nominatim. See
+`scripts/scrape-notes.md` for the process, and re-run it periodically since
+trail participants and hours can change.
 
 ## Features
 
