@@ -1,0 +1,97 @@
+.progress-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--stamp));
+  transition: width 0.3s ease;
+}
+
+.passport-complete {
+  text-align: center;
+  font-weight: 600;
+  color: var(--stamp);
+  margin: 8px 0 16px;
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stamp-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.stamp-card.stamped {
+  border-color: color-mix(in srgb, var(--stamp) 45%, var(--border));
+  background: color-mix(in srgb, var(--stamp) 6%, var(--bg-elevated));
+}
+
+.stamp-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text);
+  gap: 6px;
+  width: 100%;
+}
+
+.stamp-visual {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-outline {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px dashed var(--border);
+}
+
+.stamp-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.stamp-date-small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.stamp-toggle {
+  width: 100%;
+  margin-top: 2px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stamp-card.stamped .stamp-toggle {
+  color: var(--stamp);
+  border-color: color-mix(in srgb, var(--stamp) 45%, var(--border));
+}

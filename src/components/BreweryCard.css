@@ -1,0 +1,68 @@
+.brewery-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.1s ease;
+}
+
+.brewery-card:active {
+  transform: scale(0.985);
+}
+
+.brewery-card.stamped {
+  border-color: color-mix(in srgb, var(--stamp) 40%, var(--border));
+  background: color-mix(in srgb, var(--stamp) 6%, var(--bg-elevated));
+}
+
+.brewery-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.brewery-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brewery-card-title h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brewery-card-address {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brewery-card-status {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.brewery-card-status.open {
+  color: var(--stamp);
+  font-weight: 600;
+}
+
+.brewery-card-chevron {
+  font-size: 22px;
+  color: var(--border);
+  flex-shrink: 0;
+}
