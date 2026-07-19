@@ -4,6 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/AleTrail/',
   plugins: [
     react(),
     VitePWA({
@@ -17,13 +18,13 @@ export default defineConfig({
         theme_color: '#1f160d',
         background_color: '#1f160d',
         display: 'standalone',
-        start_url: '/',
-        scope: '/',
+        start_url: '/AleTrail/',
+        scope: '/AleTrail/',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
           {
-            src: '/icons/maskable-512.png',
+            src: 'icons/maskable-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
