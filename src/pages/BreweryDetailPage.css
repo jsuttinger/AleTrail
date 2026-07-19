@@ -1,0 +1,129 @@
+.back-link {
+  background: none;
+  border: none;
+  color: var(--amber-dark);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 0 10px;
+  cursor: pointer;
+}
+
+.detail-header h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.3px;
+}
+
+.detail-description {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  margin: 10px 0 0;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+
+.action-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.action-button.stamped {
+  background: color-mix(in srgb, var(--stamp) 12%, var(--bg-elevated));
+  border-color: var(--stamp);
+  color: var(--stamp);
+}
+
+.action-button.active {
+  background: color-mix(in srgb, var(--amber) 18%, var(--bg-elevated));
+  border-color: var(--amber-dark);
+  color: var(--amber-dark);
+}
+
+.stamp-date {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  margin: 6px 2px 0;
+}
+
+.detail-section {
+  margin-top: 22px;
+}
+
+.detail-section h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14.5px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row-label {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.hours-table td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hours-table td:first-child {
+  color: var(--text-muted);
+  width: 40%;
+}
+
+.hours-table td:last-child {
+  text-align: right;
+}
+
+.hours-table tr.today td {
+  color: var(--amber-dark);
+  font-weight: 600;
+}
+
+.open-status {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.open-status.open {
+  color: var(--stamp);
+  font-weight: 600;
+}
