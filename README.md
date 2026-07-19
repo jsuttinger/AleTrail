@@ -45,6 +45,16 @@ npm run build    # production build -> dist/
 npm run preview  # preview the production build
 ```
 
+## Deployment
+
+Pushes to `main` are built and published to GitHub Pages automatically by
+`.github/workflows/deploy.yml`, at `https://<owner>.github.io/AleTrail/`
+(one-time setup: in the repo's Settings → Pages, set Source to
+"GitHub Actions"). `vite.config.ts` is configured with `base: '/AleTrail/'`
+to match that subpath — if you fork/rename the repo or deploy to a custom
+domain/root path, update `base` (and the PWA manifest's `start_url`/`scope`)
+to match.
+
 To install it on an iPhone: open the deployed URL in Safari, tap Share →
 "Add to Home Screen".
 
