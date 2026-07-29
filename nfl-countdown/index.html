@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>NFL Opening Day Countdown</title>
+<meta name="description" content="Countdown to the 2026 NFL season kickoff game." />
+<meta name="theme-color" content="#0b162a" />
+<style>
+  :root {
+    --bg-1: #0b162a;
+    --bg-2: #13223f;
+    --accent: #d50a0a;
+    --accent-2: #a5acaf;
+    --text: #f5f7fa;
+    --text-dim: #9aa5b5;
+    --tile-bg: rgba(255, 255, 255, 0.06);
+    --tile-border: rgba(255, 255, 255, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 50% -10%, var(--bg-2), var(--bg-1) 60%);
+    overflow-x: hidden;
+    padding: 24px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--accent-2);
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    margin: 0 0 4px;
+    line-height: 1.15;
+  }
+
+  .matchup {
+    font-size: clamp(1rem, 3.4vw, 1.15rem);
+    color: var(--text-dim);
+    margin: 0 0 28px;
+  }
+
+  .matchup strong {
+    color: var(--text);
+  }
+
+  .timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .unit {
+    background: var(--tile-bg);
+    border: 1px solid var(--tile-border);
+    border-radius: 14px;
+    padding: 16px 4px;
+    backdrop-filter: blur(6px);
+  }
+
+  .unit .value {
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .unit .label {
+    margin-top: 6px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .details {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .details strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .kickoff-banner {
+    display: none;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 20px;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  .kickoff-banner.live {
+    display: block;
+  }
+
+  .timer.hidden {
+    display: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  footer {
+    margin-top: 24px;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">2026 NFL Season</p>
+    <h1>Opening Day Countdown</h1>
+    <p class="matchup">
+      <strong>New England Patriots</strong> at <strong>Seattle Seahawks</strong><br />
+      Wednesday, September 9, 2026 &middot; 8:20 PM ET &middot; NBC
+    </p>
+
+    <p id="kickoff-banner" class="kickoff-banner">🏈 Kickoff! It's Game Day!</p>
+
+    <div id="timer" class="timer">
+      <div class="unit">
+        <div class="value" id="days">00</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="unit">
+        <div class="value" id="hours">00</div>
+        <div class="label">Hours</div>
+      </div>
+      <div class="unit">
+        <div class="value" id="minutes">00</div>
+        <div class="label">Minutes</div>
+      </div>
+      <div class="unit">
+        <div class="value" id="seconds">00</div>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+
+    <p class="details">
+      Kickoff time shown in your local timezone: <strong id="local-time"></strong>
+    </p>
+
+    <footer>Season opener date reflects the 2026 NFL schedule as announced.</footer>
+  </main>
+
+  <script>
+    // Wed, Sep 9, 2026, 8:20 PM ET (EDT, UTC-4) = 2026-09-10T00:20:00Z
+    var KICKOFF_UTC = "2026-09-10T00:20:00Z";
+    var kickoff = new Date(KICKOFF_UTC);
+
+    var els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      timer: document.getElementById("timer"),
+      banner: document.getElementById("kickoff-banner"),
+      localTime: document.getElementById("local-time"),
+    };
+
+    els.localTime.textContent = kickoff.toLocaleString(undefined, {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    });
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function tick() {
+      var diff = kickoff.getTime() - Date.now();
+
+      if (diff <= 0) {
+        els.timer.classList.add("hidden");
+        els.banner.classList.add("live");
+        return;
+      }
+
+      var totalSeconds = Math.floor(diff / 1000);
+      var days = Math.floor(totalSeconds / 86400);
+      var hours = Math.floor((totalSeconds % 86400) / 3600);
+      var minutes = Math.floor((totalSeconds % 3600) / 60);
+      var seconds = totalSeconds % 60;
+
+      els.days.textContent = pad(days);
+      els.hours.textContent = pad(hours);
+      els.minutes.textContent = pad(minutes);
+      els.seconds.textContent = pad(seconds);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
